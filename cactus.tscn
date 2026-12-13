@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://52hvtkc5a7mv"]
+
+[ext_resource type="Script" uid="uid://ceqq1er5kr1ju" path="res://cactus.gd" id="1_arctj"]
+[ext_resource type="Texture2D" uid="uid://tqgkkpj5ku3i" path="res://3cactus.png" id="2_l2xdd"]
+[ext_resource type="Script" uid="uid://bxb6rvgt0ob74" path="res://smrt.gd" id="3_l2xdd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pveng"]
+atlas = ExtResource("2_l2xdd")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqi05"]
+atlas = ExtResource("2_l2xdd")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2a4ad"]
+atlas = ExtResource("2_l2xdd")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_up8dm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pveng")
+}],
+"loop": 1,
+"name": &"cactus1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqi05")
+}],
+"loop": 1,
+"name": &"cactus2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2a4ad")
+}],
+"loop": 1,
+"name": &"cactus3",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jgde"]
+size = Vector2(48, 80)
+
+[node name="cactus" type="CharacterBody2D" unique_id=860707204]
+script = ExtResource("1_arctj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1354696420]
+texture_filter = 1
+position = Vector2(194, 91.00001)
+scale = Vector2(7.1562495, 7.1562495)
+sprite_frames = SubResource("SpriteFrames_up8dm")
+animation = &"cactus1"
+
+[node name="smrt" type="Area2D" parent="." unique_id=2088236595]
+script = ExtResource("3_l2xdd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="smrt" unique_id=1639658500]
+position = Vector2(171, 99)
+shape = SubResource("RectangleShape2D_2jgde")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="smrt" unique_id=710765687]
+
+[connection signal="body_entered" from="smrt" to="smrt" method="_on_body_entered"]

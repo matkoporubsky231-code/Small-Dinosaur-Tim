@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d1ogryevighm6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_up8dm"]
+size = Vector2(1166, 122)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=24923967]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=323555239]
+position = Vector2(522, 2)
+shape = SubResource("RectangleShape2D_up8dm")

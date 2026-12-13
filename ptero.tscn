@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c5slheentta6w"]
+
+[ext_resource type="Script" uid="uid://c3kkjc2hgt5ul" path="res://ptero_movement.gd" id="1_peh46"]
+[ext_resource type="Texture2D" uid="uid://cpj6lp38uxnn1" path="res://ptero.png" id="2_ae155"]
+[ext_resource type="Script" uid="uid://bqig7u5afwod4" path="res://ptero_smrt.gd" id="3_efccx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4etj"]
+atlas = ExtResource("2_ae155")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsptt"]
+atlas = ExtResource("2_ae155")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_up8dm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4etj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jsptt")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m5h7p"]
+size = Vector2(91, 41)
+
+[node name="ptero" type="CharacterBody2D" unique_id=1848898062]
+script = ExtResource("1_peh46")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=149231181]
+texture_filter = 1
+position = Vector2(2, 0)
+scale = Vector2(8.1640625, 8.1640625)
+sprite_frames = SubResource("SpriteFrames_up8dm")
+animation = &"fly"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1091870575]
+script = ExtResource("3_efccx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=776069198]
+position = Vector2(-67.5, -20.5)
+shape = SubResource("RectangleShape2D_m5h7p")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

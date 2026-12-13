@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bera3m3fec6op"]
+
+[ext_resource type="PackedScene" uid="uid://d1ogryevighm6" path="res://static_body_2d.tscn" id="1_0e48y"]
+[ext_resource type="PackedScene" uid="uid://daaro6kt5hrra" path="res://dino.tscn" id="2_epypp"]
+[ext_resource type="PackedScene" uid="uid://dfm8pf8iplyjg" path="res://marker_2d.tscn" id="3_epypp"]
+[ext_resource type="PackedScene" uid="uid://b5sj8pnlv04av" path="res://area_2d.tscn" id="4_0hol4"]
+[ext_resource type="PackedScene" uid="uid://dr1iqp721vkcq" path="res://triceraptor_maker.tscn" id="5_q6r6c"]
+[ext_resource type="PackedScene" uid="uid://bvpylooq6b51b" path="res://ptero_spawner.tscn" id="6_kdubu"]
+[ext_resource type="PackedScene" uid="uid://bdqn8w8gpr28s" path="res://pozadie_1.tscn" id="7_d21ai"]
+[ext_resource type="Script" uid="uid://bqvpsmyn1fsl4" path="res://label.gd" id="8_rj586"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqwrx"]
+size = Vector2(48, 571)
+
+[node name="Node2D" type="Node2D" unique_id=1125733281]
+
+[node name="StaticBody2D" parent="." unique_id=24923967 instance=ExtResource("1_0e48y")]
+position = Vector2(193, 604)
+
+[node name="dino" parent="." unique_id=2048559187 instance=ExtResource("2_epypp")]
+position = Vector2(-51, 252)
+
+[node name="Marker2D" parent="." unique_id=1118095232 instance=ExtResource("3_epypp")]
+position = Vector2(1263, 408)
+
+[node name="Area2D" parent="." unique_id=1201077972 instance=ExtResource("4_0hol4")]
+position = Vector2(-42, -111)
+
+[node name="dash" type="Area2D" parent="." unique_id=741259559]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dash" unique_id=535395995]
+position = Vector2(118, 274)
+shape = SubResource("RectangleShape2D_pqwrx")
+
+[node name="triceraptor_maker" parent="." unique_id=1174834331 instance=ExtResource("5_q6r6c")]
+position = Vector2(1338, 463)
+
+[node name="ptero_spawner" parent="." unique_id=340077705 instance=ExtResource("6_kdubu")]
+position = Vector2(1261, 305)
+
+[node name="pozadie1" parent="." unique_id=1021395475 instance=ExtResource("7_d21ai")]
+z_index = -4
+position = Vector2(-4, 3)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1494466839]
+editor_description = "score"
+layer = 4
+follow_viewport_scale = 1000.0
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=288003092]
+modulate = Color(0.26666668, 0.26666668, 0.26666668, 1)
+anchors_preset = -1
+anchor_left = 0.95100003
+anchor_right = 1.0
+anchor_bottom = 0.048
+offset_left = -168.552
+offset_top = 1.0
+offset_right = 4.0
+offset_bottom = 27.896
+theme_type_variation = &"HeaderMedium"
+text = "score: 0"
+clip_text = true
+script = ExtResource("8_rj586")

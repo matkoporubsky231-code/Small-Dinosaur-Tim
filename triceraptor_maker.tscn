@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dr1iqp721vkcq"]
+
+[ext_resource type="Script" uid="uid://blgr2nbyplnrv" path="res://triceraptor_spawner.gd" id="1_omqt4"]
+[ext_resource type="PackedScene" uid="uid://dqppmc6iygsfw" path="res://triceraptor.tscn" id="2_0u7gw"]
+
+[node name="triceraptor_maker" type="Marker2D" unique_id=1174834331]
+
+[node name="triceraptor_spawner" type="StaticBody2D" parent="." unique_id=1890201578]
+script = ExtResource("1_omqt4")
+triceraptor_scene = ExtResource("2_0u7gw")

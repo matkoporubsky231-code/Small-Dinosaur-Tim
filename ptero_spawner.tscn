@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bvpylooq6b51b"]
+
+[ext_resource type="Script" uid="uid://dg5o7g5cvjht4" path="res://ptero_spawner.gd" id="1_g84s0"]
+[ext_resource type="PackedScene" uid="uid://c5slheentta6w" path="res://ptero.tscn" id="2_i7eyt"]
+
+[node name="ptero_spawner" type="StaticBody2D" unique_id=340077705]
+script = ExtResource("1_g84s0")
+ptero_scene = ExtResource("2_i7eyt")

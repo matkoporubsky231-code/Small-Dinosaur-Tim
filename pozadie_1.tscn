@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bdqn8w8gpr28s"]
+
+[ext_resource type="Script" uid="uid://d3npgcjme8t1" path="res://node_2d.gd" id="1_dywoi"]
+[ext_resource type="Texture2D" uid="uid://pil3mo0rl3ie" path="res://pozadie_dino.png" id="2_c2nf4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vy04"]
+atlas = ExtResource("2_c2nf4")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emv6c"]
+atlas = ExtResource("2_c2nf4")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8tibb"]
+atlas = ExtResource("2_c2nf4")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahv6s"]
+atlas = ExtResource("2_c2nf4")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oiwu6"]
+atlas = ExtResource("2_c2nf4")
+region = Rect2(0, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_534gy"]
+atlas = ExtResource("2_c2nf4")
+region = Rect2(0, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7ttt"]
+atlas = ExtResource("2_c2nf4")
+region = Rect2(0, 384, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c2nf4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vy04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emv6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8tibb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ahv6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oiwu6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_534gy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7ttt")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 9.0
+}]
+
+[node name="pozadie1" type="Node2D" unique_id=1021395475]
+script = ExtResource("1_dywoi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1991675616]
+texture_filter = 1
+position = Vector2(579, 322.99997)
+scale = Vector2(18.125002, 10.281251)
+sprite_frames = SubResource("SpriteFrames_c2nf4")
+animation = &"run"
